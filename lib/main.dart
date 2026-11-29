@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project/login_page.dart';
+import 'package:flutter_project/helper/token_storage.dart';
+import 'package:flutter_project/main_layout.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,7 +18,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      ),
       home: const SplashPage(),
       // home: const SplashPage(), // Splash screen (commented out)
     );
@@ -35,23 +39,36 @@ class _SplashPageState extends State<SplashPage> {
   Widget build(BuildContext context) {
     return Scaffold(body: Center(child: Text("Loading...")));
   }
-   @override
+
+  @override
   void initState() {
     super.initState();
-    Timer(
-      Duration(seconds: 3),
-      () => Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => LoginPage(
-          
-          // actions:[
-          //   IconButton(onPressed: (){}, icon: Icon(Icons.logout))
-          // ]
-        )),
-      ),
-    );
+    _checkAuth();
   }
 
+  Future<void> _checkAuth() async {
+    final results = await Future.wait([
+      Future.delayed(const Duration(seconds: 3)),
+      Tokenstorage.getToken(),
+    ]);
+    final String? token = results[1] as String?;
+    if (!mounted) {
+      return;
+    }
+    if (token != null && token.isNotEmpty) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const MainLayout(),
+        ),
+      );
+    } else {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const LoginPage()),
+      );
+    }
+  }
 }
 
 class MyHomePage extends StatefulWidget {
@@ -64,7 +81,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
- 
   @override
   Widget build(BuildContext context) {
     // This method is rerun every time setState is called, for instance as done
@@ -83,7 +99,18 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
-      body: Center(),
+      body: Center(
+        child:Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children:[
+          CircularProgressIndicator(),
+          SizedBox(height: 16),
+            Text("Loading..."),
+
+
+          ]
+        )
+      ),
     );
   }
 }

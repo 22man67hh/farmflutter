@@ -15,4 +15,16 @@ class Tokenstorage {
   static Future<void> deleteToken()async{
     return await _storage.delete(key: _tokenKey);
   }
+
+  static Future<void>setUserName(String userName)async{
+    return await _storage.write(key: 'userName', value: userName);
+  }
+  static Future<String?> getUserName()async{
+    return await _storage.read(key: 'userName');
+  }
+  static Future<void> deleteUserName()async{
+    return await _storage.delete(key: 'userName');
+  }
+
+  
 }

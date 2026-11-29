@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_project/helper/token_storage.dart';
 import 'package:intl/intl.dart';
 
 class HomePage extends StatefulWidget {
@@ -14,6 +15,25 @@ class _HomePageState extends State<HomePage> {
   final String formattedDate = DateFormat(
     'EEEE, MMMM d',
   ).format(DateTime.now());
+
+  String _userName="Farmer";
+
+  void initState() {
+    super.initState();
+    _loadUserName();
+
+  }
+
+  Future<void>_loadUserName()async{
+  final  savedUser=await Tokenstorage.getUserName();
+  if(savedUser!=null){
+    setState((){
+      _userName=savedUser.trim();
+    });
+  }
+
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -30,8 +50,8 @@ class _HomePageState extends State<HomePage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          "Hello Farmer",
+                        Text(
+                          "Hello $_userName",
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 20,

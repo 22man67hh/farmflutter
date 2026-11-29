@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_project/auth/auth_service.dart';
 import 'package:flutter_project/home-page.dart';
+import 'package:flutter_project/main_layout.dart';
 import 'package:flutter_project/signup.dart';
 import 'package:flutter_project/const/app-color.dart';
 
@@ -39,7 +40,7 @@ class _LoginPageState extends State<LoginPage> {
       if (success && mounted) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => const HomePage()),
+          MaterialPageRoute(builder: (context) => const MainLayout()),
         );
       }
     } catch (e) {

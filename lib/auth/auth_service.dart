@@ -11,15 +11,20 @@ class AuthService {
         '/auth/login',
         data: {'email': email, 'password': password},
       );
+   final String token = response.data['access_token'];
+   final String userName=response.data['user']['fullName'];
+   await Tokenstorage.setUserName(userName);
 
-      final String token = response.data['token'];
       await Tokenstorage.saveToken(token);
+
       return true;
     } on DioException catch (e) {
       final errorMessage =
           e.response?.data['message'] ?? 'Login failed. Check your connection.';
+          print(e);
       throw Exception(errorMessage);
     } catch (e) {
+      print(e);
       throw Exception('An unexpected error occurred.');
     }
   }
