@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_project/crop-create-page.dart';
 import 'package:intl/intl.dart';
 
 class CropPage extends StatefulWidget {
@@ -17,6 +18,20 @@ class CropPageState extends State<CropPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
+      floatingActionButton: FloatingActionButton(onPressed: () async{
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const CropCreatePage(),
+          ),
+        );
+        
+      },
+      backgroundColor: Colors.green,
+      foregroundColor: Colors.white,
+      shape: const CircleBorder(),
+      child: const Icon(Icons.add),
+           ),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
